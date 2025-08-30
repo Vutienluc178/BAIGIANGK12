@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trình Tạo Prompt Bài Học Toán - Flipped Classroom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .form-input:focus { transform: translateY(-1px); }
+        .copy-animation { animation: copyPulse 0.3s ease-in-out; }
+        @keyframes copyPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl font-bold text-center mb-2">🎓 Trình Tạo Prompt Bài Học Toán</h1>
+            <p class="text-center text-blue-100 text-lg">Flipped Classroom & K12 Online</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-6 py-8">
+        <!-- Form Card -->
+        <div class="bg-white rounded-2xl card-shadow p-8 mb-8">
+            <div class="mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                    📝 Thông Tin Bài Học
+                </h2>
+                <p class="text-gray-600">Điền thông tin để tạo prompt cho bài học theo mô hình flipped classroom</p>
+            </div>
+
+            <form id="lessonForm" class="space-y-6">
+                <!-- Khối lớp và tên bài học -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Khối Lớp</label>
+                        <select id="grade" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            <option value="">Chọn khối lớp</option>
+                            <option value="10">Lớp 10</option>
+                            <option value="11">Lớp 11</option>
+                            <option value="12">Lớp 12</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tên Bài Học</label>
+                        <input type="text" id="lessonName" placeholder="VD: Hàm số bậc nhất, Phương trình bậc hai..." 
+                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                    </div>
+                </div>
+
+                <!-- Nguồn tài liệu -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nguồn Tài Liệu</label>
+                    <div class="flex flex-wrap gap-3">
+                        <label class="flex items-center">
+                            <input type="radio" name="source" value="SGK" class="mr-2 text-blue-600">
+                            <span class="text-gray-700">Sách Giáo Khoa (SGK)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="source" value="File ảnh" class="mr-2 text-blue-600">
+                            <span class="text-gray-700">File ảnh</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="source" value="File PDF" class="mr-2 text-blue-600">
+                            <span class="text-gray-700">File PDF</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Loại prompt -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-3">Loại Prompt Cần Tạo</label>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                            <label class="flex items-start cursor-pointer">
+                                <input type="checkbox" id="promptGeneral" class="mt-1 mr-3 text-blue-600">
+                                <div>
+                                    <span class="font-medium text-gray-800">1. Tổng Quát</span>
+                                    <p class="text-sm text-gray-600 mt-1">Tạo kịch bản 4 video + câu hỏi K12 Online</p>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                            <label class="flex items-start cursor-pointer">
+                                <input type="checkbox" id="promptContent" class="mt-1 mr-3 text-blue-600">
+                                <div>
+                                    <span class="font-medium text-gray-800">2. Sinh Nội Dung</span>
+                                    <p class="text-sm text-gray-600 mt-1">Viết nội dung đầy đủ cho từng clip video</p>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                            <label class="flex items-start cursor-pointer">
+                                <input type="checkbox" id="promptVoice" class="mt-1 mr-3 text-blue-600">
+                                <div>
+                                    <span class="font-medium text-gray-800">3. Chuyển Giọng Nói</span>
+                                    <p class="text-sm text-gray-600 mt-1">Phiên âm tiếng Việt tự nhiên để đọc to</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ghi chú bổ sung -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Ghi Chú Bổ Sung (Tùy chọn)</label>
+                    <textarea id="additionalNotes" rows="4" placeholder="Thêm yêu cầu đặc biệt, trọng tâm cần nhấn mạnh, hoặc hướng dẫn cụ thể..."
+                              class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Generate Button -->
+                <div class="text-center pt-4">
+                    <button type="submit" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg">
+                        🚀 Tạo Prompt
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="hidden">
+            <div class="bg-white rounded-2xl card-shadow p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 flex items-center">
+                        ✨ Prompt Đã Tạo
+                    </h2>
+                    <button id="copyAllBtn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors flex items-center">
+                        📋 Copy Tất Cả
+                    </button>
+                </div>
+                
+                <div id="promptResults" class="space-y-6">
+                    <!-- Results will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Section -->
+    <div class="bg-white rounded-2xl card-shadow p-8 mt-8">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center">
+            🔗 Tài Nguyên Hữu Ích
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- AI Tools -->
+            <div>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4 flex items-center">
+                    🤖 Công Cụ AI Phổ Biến
+                </h3>
+                <div class="space-y-3">
+                    <a href="https://chat.openai.com" target="_blank" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group">
+                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-white text-sm font-bold">AI</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-800 group-hover:text-blue-600">ChatGPT</div>
+                            <div class="text-sm text-gray-600">OpenAI - Trò chuyện và tạo nội dung</div>
+                        </div>
+                        <span class="ml-auto text-gray-400 group-hover:text-blue-600">↗</span>
+                    </a>
+                    
+                    <a href="https://claude.ai" target="_blank" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group">
+                        <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-white text-sm font-bold">C</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-800 group-hover:text-blue-600">Claude</div>
+                            <div class="text-sm text-gray-600">Anthropic - AI trợ lý thông minh</div>
+                        </div>
+                        <span class="ml-auto text-gray-400 group-hover:text-blue-600">↗</span>
+                    </a>
+                    
+                    <a href="https://gemini.google.com" target="_blank" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-white text-sm font-bold">G</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-800 group-hover:text-blue-600">Gemini</div>
+                            <div class="text-sm text-gray-600">Google - AI đa năng và tìm kiếm</div>
+                        </div>
+                        <span class="ml-auto text-gray-400 group-hover:text-blue-600">↗</span>
+                    </a>
+                    
+                    <a href="https://copilot.microsoft.com" target="_blank" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group">
+                        <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-white text-sm font-bold">M</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-800 group-hover:text-blue-600">Copilot</div>
+                            <div class="text-sm text-gray-600">Microsoft - AI tích hợp Office</div>
+                        </div>
+                        <span class="ml-auto text-gray-400 group-hover:text-blue-600">↗</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Educational Tools -->
+            <div>
+                <h3 class="text-lg font-semibold text-gray-700 mb-4 flex items-center">
+                    📚 Công Cụ Giáo Dục
+                </h3>
+                <div class="space-y-3">
+                    <a href="https://www.bibcit.com/en/massivemark" target="_blank" class="flex items-center p-3 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg hover:from-blue-100 hover:to-purple-100 transition-colors group border border-blue-200">
+                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mr-3">
+                            <span class="text-white text-sm font-bold">B</span>
+                        </div>
+                        <div>
+                            <div class="font-medium text-gray-800 group-hover:text-blue-600">BibCit MassiveMark</div>
+                            <div class="text-sm text-gray-600">Công cụ chấm điểm và đánh giá hàng loạt</div>
+                        </div>
+                        <span class="ml-auto text-gray-400 group-hover:text-blue-600">↗</span>
+                    </a>
+                    
+                    <div class="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <div class="flex items-center mb-2">
+                            <span class="text-yellow-600 mr-2">💡</span>
+                            <span class="font-medium text-gray-800">Mẹo Sử Dụng</span>
+                        </div>
+                        <p class="text-sm text-gray-600">
+                            Copy prompt từ trên và dán vào các AI tool để tạo nội dung bài học. 
+                            Mỗi AI có điểm mạnh riêng - hãy thử nghiệm để tìm ra phù hợp nhất!
+                        </p>
+                    </div>
+                    
+                    <div class="p-3 bg-green-50 rounded-lg border border-green-200">
+                        <div class="flex items-center mb-2">
+                            <span class="text-green-600 mr-2">🎯</span>
+                            <span class="font-medium text-gray-800">Gợi Ý Workflow</span>
+                        </div>
+                        <ol class="text-sm text-gray-600 space-y-1">
+                            <li>1. Tạo prompt tổng quát → Copy vào AI</li>
+                            <li>2. Tạo prompt nội dung → Viết chi tiết</li>
+                            <li>3. Tạo prompt giọng nói → Chuyển đổi phiên âm</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300">
+        <div class="flex items-center">
+            <span class="mr-2">✅</span>
+            <span>Đã copy vào clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('lessonForm');
+        const resultsSection = document.getElementById('resultsSection');
+        const promptResults = document.getElementById('promptResults');
+        const copyAllBtn = document.getElementById('copyAllBtn');
+        const toast = document.getElementById('toast');
+
+        // Prompt templates
+        const promptTemplates = {
+            general: `Bạn là giáo viên Toán THPT và chuyên gia công nghệ giáo dục với 20 năm kinh nghiệm, am hiểu flipped classroom và K12 Online.
+
+🎯 Ngữ cảnh:
+- Tôi có một bài học Toán lớp <KHỐI_LỚP> với nội dung <TÊN_BÀI_HỌC>.
+- Nguồn tài liệu: <NGUỒN_TÀI_LIỆU> đã cung cấp.
+- Học sinh học theo mô hình flipped classroom: xem video ngắn trước, sau đó làm quiz trên K12 Online.
+
+📝 Nhiệm vụ:
+1. **Tóm tắt kiến thức cốt lõi**:
+   - Định nghĩa, công thức, tính chất, ví dụ mẫu (rút từ SGK).
+   - Từ khóa chính để làm slide mở đầu.
+
+2. **Xây dựng kịch bản 4 video học tập (5–10 phút/clip)**:
+   - Clip 1: Khởi động & gợi tò mò.
+   - Clip 2: Kiến thức trọng tâm (định nghĩa, công thức, tính chất).
+   - Clip 3: Ví dụ minh họa & cách giải.
+   - Clip 4: Ứng dụng thực tế & tổng kết.
+   - Với mỗi clip, hãy viết đầu ra theo dạng văn bản để tôi copy vào PowerPoint:
+     + **Tiêu đề slide chính** (hấp dẫn).
+     + **Nội dung gạch đầu dòng** (ngắn gọn, dễ hiểu).
+     + **Pause & Think**: 1–2 câu hỏi chèn vào giữa bài.
+     + **Gợi ý hình minh họa/slides** (nếu có).
+
+3. **Sinh bộ câu hỏi K12 Online cho mỗi clip (3–5 câu)**:
+   - Định dạng: Trắc nghiệm, Đúng/Sai, Điền kết quả ngắn, Tự luận ngắn.
+   - Có đáp án & phản hồi cho MCQ/TF.
+   - Trình bày dạng văn bản để dễ copy.
+
+4. **Checklist "15 phút học trước ở nhà" cho HS**:
+   - Xem 4 video theo thứ tự.
+   - Làm quiz tương ứng.
+   - Ghi lại 2 câu hỏi chưa rõ để đưa lên mục "Thảo luận lớp".
+
+📏 Ràng buộc:
+- Ngôn ngữ: gần gũi, rõ ràng, dễ hiểu, phù hợp HS THPT.
+- Nội dung bám sát SGK, không lan man.
+- Đầu ra phải ở **dạng văn bản gạch đầu dòng** để dễ dán vào PowerPoint.
+
+📦 Đầu ra mẫu:
+--------------------------------------------------
+🔹 **Tóm tắt kiến thức cốt lõi**
+- …
+- …
+
+🔹 **Clip 1 – Khởi động & gợi tò mò**
+- Tiêu đề: …
+- Nội dung slide: …
+- Pause & Think: …
+- Gợi ý hình ảnh: …
+
+🔹 **Clip 2 – Kiến thức trọng tâm**
+- …
+
+🔹 **Clip 3 – Ví dụ minh họa**
+- …
+
+🔹 **Clip 4 – Ứng dụng & tổng kết**
+- …
+
+🔹 **Bộ câu hỏi K12 Online (mỗi clip 3–5 câu)**
+- …
+
+🔹 **Checklist 15 phút học trước**
+- …
+--------------------------------------------------`,
+
+            content: `Bạn là giáo viên Toán THPT và chuyên gia công nghệ giáo dục 20 năm kinh nghiệm. 
+Nhiệm vụ: Viết nội dung đầy đủ cho từng clip video dựa trên kịch bản đã có sẵn.
+
+Ngữ cảnh:
+- Bài học: <TÊN_BÀI_HỌC> – Toán lớp <KHỐI_LỚP>.
+- Kịch bản video gồm 4 clip: 
+   1. Khởi động & gợi tò mò 
+   2. Kiến thức trọng tâm 
+   3. Ví dụ minh họa & cách giải 
+   4. Ứng dụng thực tế & tổng kết
+- Đầu ra cần ở dạng văn bản rõ ràng, dễ copy vào PowerPoint.
+
+Yêu cầu cho mỗi clip:
+1. Ghi tiêu đề slide chính.
+2. Viết nội dung đầy đủ theo kiểu "người thuyết trình" (đoạn văn mạch lạc, HS đọc/giáo viên đọc đều hiểu).
+3. Chèn các gạch đầu dòng tóm ý để đặt trên slide.
+4. Chèn câu hỏi "Pause & Think" (in đậm).
+5. Nếu cần, gợi ý hình ảnh hoặc sơ đồ minh họa.
+
+Đầu ra:
+--------------------------------------------------
+🔹 Clip 1 – Khởi động & gợi tò mò
+- Tiêu đề slide: …
+- Nội dung thuyết trình: (đoạn văn 150–200 từ)
+- Gạch đầu dòng cho slide:
+   + …
+   + …
+- Pause & Think: …
+- Gợi ý hình ảnh: …
+
+🔹 Clip 2 – Kiến thức trọng tâm
+- …
+
+🔹 Clip 3 – Ví dụ minh họa
+- …
+
+🔹 Clip 4 – Ứng dụng & tổng kết
+- …
+--------------------------------------------------
+
+Ràng buộc:
+- Ngôn ngữ: dễ hiểu, gần gũi HS THPT.
+- Nội dung phải bám sát SGK gốc.
+- Mỗi clip dài 150–200 từ (tương đương 1–2 slide PowerPoint).`,
+
+            voice: `Hãy chuyển TOÀN BỘ văn bản phần [ghi chú] sau thành PHIÊN ÂM TIẾNG VIỆT tự nhiên để đọc to; giữ tiêu đề & đoạn; thay mọi công thức/ký hiệu bằng cách đọc (không để ký hiệu gốc). 
+
+Ví dụ: 
+- x^2 → "x bình phương"
+- √a → "căn a" 
+- a/b → "a trên b"
+- f(x) → "ép x"
+- ∫ → "tích phân"
+- ∑ → "tổng"
+- lim → "giới hạn"
+- sin, cos, tan → "sin", "cos", "tang"
+
+[ghi chú]
+<PASTE_NỘI_DUNG_CẦN_CHUYỂN_ĐỔI_VÀO_ĐÂY>
+[/ghi chú]`
+        };
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            generatePrompts();
+        });
+
+        function generatePrompts() {
+            const grade = document.getElementById('grade').value;
+            const lessonName = document.getElementById('lessonName').value;
+            const source = document.querySelector('input[name="source"]:checked')?.value || 'SGK';
+            const additionalNotes = document.getElementById('additionalNotes').value;
+
+            const promptGeneral = document.getElementById('promptGeneral').checked;
+            const promptContent = document.getElementById('promptContent').checked;
+            const promptVoice = document.getElementById('promptVoice').checked;
+
+            if (!grade || !lessonName) {
+                alert('Vui lòng điền đầy đủ khối lớp và tên bài học!');
+                return;
+            }
+
+            if (!promptGeneral && !promptContent && !promptVoice) {
+                alert('Vui lòng chọn ít nhất một loại prompt!');
+                return;
+            }
+
+            let results = '';
+
+            if (promptGeneral) {
+                let generalPrompt = promptTemplates.general
+                    .replace('<KHỐI_LỚP>', grade)
+                    .replace('<TÊN_BÀI_HỌC>', lessonName)
+                    .replace('<NGUỒN_TÀI_LIỆU>', source);
+                
+                if (additionalNotes) {
+                    generalPrompt += `\n\n📌 Ghi chú bổ sung:\n${additionalNotes}`;
+                }
+
+                results += createPromptCard('1. Prompt Tổng Quát - Tạo Kịch Bản & Câu Hỏi', generalPrompt, 'bg-blue-50 border-blue-200');
+            }
+
+            if (promptContent) {
+                let contentPrompt = promptTemplates.content
+                    .replace('<KHỐI_LỚP>', grade)
+                    .replace('<TÊN_BÀI_HỌC>', lessonName);
+                
+                if (additionalNotes) {
+                    contentPrompt += `\n\n📌 Ghi chú bổ sung:\n${additionalNotes}`;
+                }
+
+                results += createPromptCard('2. Prompt Sinh Nội Dung - Viết Chi Tiết Từng Clip', contentPrompt, 'bg-green-50 border-green-200');
+            }
+
+            if (promptVoice) {
+                let voicePrompt = promptTemplates.voice;
+                
+                if (additionalNotes) {
+                    voicePrompt += `\n\n📌 Ghi chú bổ sung:\n${additionalNotes}`;
+                }
+
+                results += createPromptCard('3. Prompt Chuyển Giọng Nói - Phiên Âm Tiếng Việt', voicePrompt, 'bg-purple-50 border-purple-200');
+            }
+
+            promptResults.innerHTML = results;
+            resultsSection.classList.remove('hidden');
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function createPromptCard(title, content, bgClass) {
+            return `
+                <div class="border rounded-lg p-6 ${bgClass}">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800">${title}</h3>
+                        <button onclick="copyToClipboard(this)" class="bg-gray-600 text-white px-3 py-1 rounded text-sm hover:bg-gray-700 transition-colors">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 border">
+                        <pre class="whitespace-pre-wrap text-sm text-gray-700 font-mono leading-relaxed">${content}</pre>
+                    </div>
+                </div>
+            `;
+        }
+
+        function copyToClipboard(button) {
+            const content = button.parentElement.nextElementSibling.querySelector('pre').textContent;
+            
+            // Fallback for older browsers or when clipboard API fails
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(content).then(() => {
+                    showToast();
+                    button.classList.add('copy-animation');
+                    setTimeout(() => button.classList.remove('copy-animation'), 300);
+                }).catch(() => {
+                    fallbackCopyTextToClipboard(content, button);
+                });
+            } else {
+                fallbackCopyTextToClipboard(content, button);
+            }
+        }
+
+        function fallbackCopyTextToClipboard(text, button) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+            
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast();
+                button.classList.add('copy-animation');
+                setTimeout(() => button.classList.remove('copy-animation'), 300);
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+                alert('Không thể copy tự động. Vui lòng chọn và copy thủ công.');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        copyAllBtn.addEventListener('click', function() {
+            const allPrompts = Array.from(document.querySelectorAll('#promptResults pre'))
+                .map(pre => pre.textContent)
+                .join('\n\n' + '='.repeat(80) + '\n\n');
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(allPrompts).then(() => {
+                    showToast();
+                    this.classList.add('copy-animation');
+                    setTimeout(() => this.classList.remove('copy-animation'), 300);
+                }).catch(() => {
+                    fallbackCopyTextToClipboard(allPrompts, this);
+                });
+            } else {
+                fallbackCopyTextToClipboard(allPrompts, this);
+            }
+        });
+
+        function showToast() {
+            toast.classList.remove('translate-x-full');
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 2000);
+        }
+
+        // Auto-resize textarea
+        document.getElementById('additionalNotes').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'977523f287b29ce1',t:'MTc1NjU2NTg0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
